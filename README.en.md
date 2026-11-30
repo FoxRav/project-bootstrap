@@ -6,7 +6,7 @@ A reusable foundation for people and AI coding agents to build software together
 
 Clone or copy this repository when starting a new project, then replace the project context with your own goals, constraints and commands.
 
-Project Bootstrap gives people and AI coding agents shared working rules, 18 general-purpose skills, 13 task-selected technical skills, four focused reference guides and reusable work and review templates. Technical guidance is loaded only for applicable projects and tasks.
+Project Bootstrap gives people and AI coding agents shared working rules, 18 general-purpose skills, 13 task-selected technical skills, one task-selected visual-quality skill, four focused reference guides and reusable work and review templates. Technical guidance is loaded only for applicable projects and tasks.
 
 It is designed for solo builders and teams. It does not require a specific application framework, AI provider or subscription.
 
@@ -111,13 +111,18 @@ See [PROJECT_BOOTSTRAP.md](PROJECT_BOOTSTRAP.md) for the canonical authority and
 
 A skill is a reusable procedure for one class of work.
 
-Project Bootstrap contains 18 general-purpose skills and 13 optional technical skills:
+Project Bootstrap contains 18 general-purpose skills, 13 optional technical skills and one optional visual skill:
 
 `grill-with-docs` · `grill-me` · `domain-modeling` · `research` · `prototype` · `to-spec` ·
 `architecture-review` · `to-tickets` · `implement` · `tdd` · `diagnose-bug` · `code-review` ·
 `security-review` · `release-readiness` · `handoff` · `design-brief` · `ui-design` · `visual-review`
 
-Version 2.4.1 strengthens evidence-led security finding validation, separates
+Version 2.5.0 adds the optional `anti-ai-slop` skill, which derives UI from the user's
+task and real data instead of generic AI defaults: reference-structure mapping, compared
+style directions, theme-residue cleanup, scroll explainers and rendered verification. It
+is loaded alongside `ui-design` or `visual-review` only when that risk is in scope.
+
+Version 2.4.1 strengthened evidence-led security finding validation, separates
 requirements conformance from technical-quality review, sharpens causal debugging and
 adds task-specific responsive, accessibility and React/Vite acceptance prompts. These
 improvements refine existing skills; no new skill, dependency or mandatory workflow is

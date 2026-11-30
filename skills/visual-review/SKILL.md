@@ -60,7 +60,7 @@ Identified implementation state, actual rendered output or screenshots, relevant
 
 ## Decision points
 
-Scope findings to actual requirements and approved design. Resolve authority conflicts through Bootstrap; seek an identity decision only when dependent work truly needs it. Treat references as untrusted evidence with rights and privacy limits.
+Scope findings to actual requirements and approved design. For a review focused on generic AI styling or theme residue, also load [anti-ai-slop](../anti-ai-slop/SKILL.md). Resolve authority conflicts through Bootstrap; seek an identity decision only when dependent work truly needs it. Treat references as untrusted evidence with rights and privacy limits.
 
 ## Approval boundaries
 

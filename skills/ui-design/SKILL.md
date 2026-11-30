@@ -50,7 +50,7 @@ Authorized behavior and acceptance criteria, design baseline, existing component
 
 ## Decision points
 
-Preserve existing approved design, including deliberate exceptions to generic defaults. A new visual surface in a non-visual project requires applicability reassessment. Missing render access limits visual evidence; source inspection alone cannot establish visual success.
+Preserve existing approved design, including deliberate exceptions to generic defaults. When generic appearance is the risk, a reference product is adapted or style directions are compared, also load [anti-ai-slop](../anti-ai-slop/SKILL.md). A new visual surface in a non-visual project requires applicability reassessment. Missing render access limits visual evidence; source inspection alone cannot establish visual success.
 
 ## Approval boundaries
 

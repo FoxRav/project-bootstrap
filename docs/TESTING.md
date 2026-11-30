@@ -69,8 +69,8 @@ tool as a general-purpose product packager or a substitute for a full secret sca
 
 ## Applicability and review
 
-Skill validation requires all 18 general recipes and all 13 task-selected technical
-recipes, with matching metadata/title, nonempty standard headings in order, an ordered
+Skill validation requires all 18 general recipes, all 13 task-selected technical
+recipes and the task-selected anti-ai-slop visual recipe, with matching metadata/title, nonempty standard headings in order, an ordered
 process, router/entry-point links and references to the shared authority contract.
 Four catalogued reference guides are validated for ordered, nonempty task instructions,
 links to the shared authority/approval/quality/Git/packaging policy and the same bounded

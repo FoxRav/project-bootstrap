@@ -163,7 +163,7 @@ class BootstrapTests(unittest.TestCase):
             "webhooks", "system-design", "api-design", "database-engineering",
             "distributed-systems", "application-security", "performance-observability",
             "delivery-engineering", "testing-strategy", "data-engineering", "ai-systems",
-            "caching", "concurrency",
+            "caching", "concurrency", "anti-ai-slop",
         }
         self.assertEqual(set(b.UNIVERSAL_SKILLS), expected_general)
         self.assertEqual(set(b.OPTIONAL_SKILLS), expected_optional)
@@ -242,6 +242,24 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn("webhooks/SKILL.md", router)
         self.assertIn("only for webhook projects", router)
         self.assertIn("only", skill.split("## Do not use when", 1)[1].split("## Required context", 1)[0].lower())
+
+    def test_anti_ai_slop_is_task_selected_visual_recipe(self):
+        skill = (b.ROOT / "skills/anti-ai-slop/SKILL.md").read_text(encoding="utf-8")
+        router = (b.ROOT / "skills/README.md").read_text(encoding="utf-8")
+        self.assertIn("anti-ai-slop", b.OPTIONAL_SKILLS)
+        self.assertNotIn("anti-ai-slop", b.UNIVERSAL_SKILLS)
+        self.assertIn("anti-ai-slop/SKILL.md", router)
+        for required in (
+            "../ui-design/SKILL.md", "../visual-review/SKILL.md",
+            "not brand", "prefers-reduced-motion", "NOT RUN or BLOCKED",
+            "Product Owner decisions",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, skill)
+        for name in ("skills/ui-design/SKILL.md", "skills/visual-review/SKILL.md"):
+            with self.subTest(link=name):
+                self.assertIn("../anti-ai-slop/SKILL.md",
+                              (b.ROOT / name).read_text(encoding="utf-8"))
 
     def test_cross_skill_routing_links_remain_present(self):
         routes = {

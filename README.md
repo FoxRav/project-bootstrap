@@ -8,7 +8,7 @@ Project Bootstrap on uudelleenkäytettävä projektipohja ihmisen ja AI-koodausa
 
 Kun aloitat uuden projektin, kloonaat tämän repon tai kopioit sen lähdetiedostot ja täytät projektin omat tiedot.
 
-Pohja sopii sekä ensimmäistä sovellustaan rakentavalle että kokeneelle tiimille. Se antaa yhteiset työskentelysäännöt, 18 yleiskäyttöistä skilliä, 13 tehtävän mukaan ladattavaa teknistä skilliä, neljä kohdennettua viiteohjetta sekä uudelleenkäytettävät työ- ja arviointipohjat. Teknisiä ohjeita käytetään vain niitä koskevissa projekteissa ja tehtävissä. Pohja ei sido sovelluskehystä tai AI-palvelua.
+Pohja sopii sekä ensimmäistä sovellustaan rakentavalle että kokeneelle tiimille. Se antaa yhteiset työskentelysäännöt, 18 yleiskäyttöistä skilliä, 13 tehtävän mukaan ladattavaa teknistä skilliä, yhden visuaalisen laatuskillin, neljä kohdennettua viiteohjetta sekä uudelleenkäytettävät työ- ja arviointipohjat. Teknisiä ohjeita käytetään vain niitä koskevissa projekteissa ja tehtävissä. Pohja ei sido sovelluskehystä tai AI-palvelua.
 
 Versio: [BOOTSTRAP_VERSION](BOOTSTRAP_VERSION)
 
@@ -111,13 +111,19 @@ Tarkat rajat löytyvät [toimintaperiaatteista](PROJECT_BOOTSTRAP.md).
 
 Skill on uudelleenkäytettävä toimintaresepti tietynlaiseen tehtävään.
 
-Project Bootstrap sisältää 18 yleiskäyttöistä skilliä ja 13 valinnaista teknistä skilliä:
+Project Bootstrap sisältää 18 yleiskäyttöistä skilliä, 13 valinnaista teknistä skilliä ja yhden valinnaisen visuaalisen skillin:
 
 `grill-with-docs` · `grill-me` · `domain-modeling` · `research` · `prototype` · `to-spec` ·
 `architecture-review` · `to-tickets` · `implement` · `tdd` · `diagnose-bug` · `code-review` ·
 `security-review` · `release-readiness` · `handoff` · `design-brief` · `ui-design` · `visual-review`
 
-Versio 2.4.1 vahvistaa tietoturvalöydösten näyttöön perustuvaa validointia, erottaa
+Versio 2.5.0 lisää valinnaisen `anti-ai-slop`-skillin, jolla käyttöliittymä johdetaan
+käyttäjän tehtävästä ja todellisesta datasta geneeristen AI-oletusten sijaan: referenssin
+rakenteen sovitus, tyylisuuntien vertailu, teemajäänteiden siivous, vieritysanimaatio ja
+renderöidyn näkymän tarkistus. Skill ladataan `ui-design`- tai `visual-review`-skillin
+rinnalle vain, kun riski on tehtävässä.
+
+Versio 2.4.1 vahvisti tietoturvalöydösten näyttöön perustuvaa validointia, erottaa
 vaatimustenmukaisuuden ja teknisen laadun katselmoinnin, terävöittää juurisyyanalyysiä
 sekä lisää tehtäväkohtaiset responsiivisuuden, saavutettavuuden ja React/Vite-projektien
 hyväksymiskriteerit. Muutokset täydentävät olemassa olevia skillejä; uusia skillejä,

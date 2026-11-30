@@ -25,7 +25,8 @@ data is part of this repository.
   the replaceable runtime adapter. Projects may split facts into PRD/architecture/
   security/glossary files later, keeping one canonical location per fact.
 - `templates/` contains forms, not active requirements or approvals.
-- `skills/` holds 18 general recipes and 13 task-selected technical recipes plus four
+- `skills/` holds 18 general recipes, 13 task-selected technical recipes, one
+  task-selected visual recipe (anti-ai-slop) plus four
   focused reference guides. The files are part of the canonical foundation; only their
   loading/use is conditional. Project copies can add local domain recipes. Policy
   remains in the bootstrap; runtime discovery is an adapter. Each recipe/reference

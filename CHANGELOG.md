@@ -3,6 +3,20 @@
 This records canonical foundation releases, not the copied application's releases.
 Version semantics and adoption policy: [PROJECT_BOOTSTRAP.md §7](PROJECT_BOOTSTRAP.md#7-living-knowledge-git-and-versions).
 
+## 2.5.0 — 2026-11-30
+
+Added the task-selected `anti-ai-slop` visual recipe. It complements `ui-design` and
+`visual-review` with an anti-generic procedure: task and data first, reference mapping
+by structure rather than brand, a working path before style, light/medium/broad style
+directions, an anti-generic heuristic check, semantic-token theme-residue search,
+optional scroll-driven explainers with reduced-motion fallback, and rendered
+verification with labeled evidence levels. Updated routing, the closed source inventory,
+regression tests, source provenance and Finnish/English documentation.
+
+Compatible minor capability addition. No dependency, mandatory workflow stage or change
+to authority, approvals, quality gates or Git policy; media generation, new libraries,
+publication and branch integration stay behind existing approval boundaries.
+
 ## 2.4.1 — 2026-11-09
 
 Refined existing security review with candidate dispositions, independent validation,

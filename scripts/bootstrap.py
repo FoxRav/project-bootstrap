@@ -36,7 +36,7 @@ OPTIONAL_SKILLS = (
     "webhooks", "system-design", "api-design", "database-engineering",
     "distributed-systems", "application-security", "performance-observability",
     "delivery-engineering", "testing-strategy", "data-engineering", "ai-systems",
-    "caching", "concurrency",
+    "caching", "concurrency", "anti-ai-slop",
 )
 ALL_SKILLS = UNIVERSAL_SKILLS + OPTIONAL_SKILLS
 REFERENCES = (

@@ -21,6 +21,7 @@ skills or run the whole route by default. For example: "Use
 | Visual project needs a baseline or authorized identity update | [design-brief](design-brief/SKILL.md) |
 | Implement/change UI or other visual output, including responsive/accessibility requirements | [ui-design](ui-design/SKILL.md) |
 | Assess rendered UI for task usability, responsive states and accessibility using actual evidence | [visual-review](visual-review/SKILL.md) |
+| UI looks generic/AI-made, a reference product is adapted, style directions are compared, theme residue needs cleanup or a scroll explainer is added | [anti-ai-slop](anti-ai-slop/SKILL.md) (optional visual recipe, loaded with ui-design or visual-review) |
 | Behavior benefits from red-green-refactor | [tdd](tdd/SKILL.md) |
 | Unexpected behavior needs evidence-led root-cause investigation | [diagnose-bug](diagnose-bug/SKILL.md) |
 | Actual implementation needs independent requirements-conformance and technical-quality review | [code-review](code-review/SKILL.md) |
@@ -45,8 +46,8 @@ skills or run the whole route by default. For example: "Use
 | Email, SMS, push or in-product delivery | [notifications](references/notifications.md) (load with the relevant skill) |
 | Live audio/video, WebRTC or media delivery | [realtime-media](references/realtime-media.md) (load with the relevant skill) |
 
-The webhook recipe and 12 technical recipes are included in the foundation but loaded
-only when relevant. The four focused references are likewise loaded only with the
+The webhook recipe, 12 technical recipes and the anti-ai-slop visual recipe are included
+in the foundation but loaded only when relevant. The four focused references are likewise loaded only with the
 matching task. Their presence does not make their technologies, infrastructure or
 additional workflow stages requirements for other projects.
 
@@ -95,7 +96,8 @@ a release candidate, and handoff applies wherever ownership/context changes.
 
 For visual scope, load [design context](../design/DESIGN.md) before implementation.
 Use design-brief only to establish/normalize the baseline or change authorized intent;
-ui-design applies it and visual-review supplies findings to the existing review step.
+ui-design applies it and visual-review supplies findings to the existing review step;
+anti-ai-slop adds the anti-generic procedure to either when that risk is in scope.
 Non-visual work skips this branch. Design is persistent project knowledge, not generated
 per work item. The [initialization checklist](../docs/INITIALIZE.md#visual-or-non-visual-project)
 defines applicability, including visual documents and presentations.
