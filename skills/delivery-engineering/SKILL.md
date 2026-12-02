@@ -53,6 +53,17 @@ secret/data boundaries, rollback limits, RTO/RPO if approved and available.
 7. Update operational documentation with exact commands, prerequisites, owner and
    recovery evidence; record untested production conditions.
 
+Optional guidance for monorepos with independently releasable services:
+
+- Compare the release revision with each service's last successfully deployed revision
+  in the target environment. Assess the full change range, including shared libraries,
+  build definitions and configuration that affect that service.
+- If the baseline or dependency impact is unclear, expand pre-release checks to all
+  potentially affected services.
+- Tie impact analysis, tests and the release artifact to the same revision. Advance
+  each service's environment-specific baseline only after deployment and
+  post-deployment checks succeed.
+
 ## Decision points
 
 Prefer a reversible, observable rollout. Distinguish artifact build, deploy approval
