@@ -36,7 +36,7 @@ OPTIONAL_SKILLS = (
     "webhooks", "system-design", "api-design", "database-engineering",
     "distributed-systems", "application-security", "performance-observability",
     "delivery-engineering", "testing-strategy", "data-engineering", "ai-systems",
-    "caching", "concurrency", "anti-ai-slop",
+    "caching", "concurrency", "anti-ai-slop", "rag-engineering",
 )
 ALL_SKILLS = UNIVERSAL_SKILLS + OPTIONAL_SKILLS
 REFERENCES = (
@@ -44,6 +44,7 @@ REFERENCES = (
     "skills/references/payments.md",
     "skills/references/notifications.md",
     "skills/references/realtime-media.md",
+    "skills/references/rag-engineering.md",
 )
 REFERENCE_HEADINGS = (
     "Purpose", "Use when", "Procedure", "Decision points",

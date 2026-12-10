@@ -1,7 +1,7 @@
 # Project context — canonical bootstrap
 
 Status: current for bootstrap maintenance; replace when starting a product.
-Owner: Product Owner (see [runtime mapping](RUNTIME.md)). Verified: 2026-11-09.
+Owner: Product Owner (see [runtime mapping](RUNTIME.md)). Verified: 2026-12-02.
 Adopted foundation: [BOOTSTRAP_VERSION](../BOOTSTRAP_VERSION). Local deviations: none.
 
 ## Product intent
@@ -25,12 +25,15 @@ data is part of this repository.
   the replaceable runtime adapter. Projects may split facts into PRD/architecture/
   security/glossary files later, keeping one canonical location per fact.
 - `templates/` contains forms, not active requirements or approvals.
-- `skills/` holds 18 general recipes, 13 task-selected technical recipes, one
-  task-selected visual recipe (anti-ai-slop) plus four
+- `skills/` holds 18 general recipes, 14 task-selected technical recipes, one
+  task-selected visual recipe (anti-ai-slop) plus five
   focused reference guides. The files are part of the canonical foundation; only their
   loading/use is conditional. Project copies can add local domain recipes. Policy
   remains in the bootstrap; runtime discovery is an adapter. Each recipe/reference
   applies only to its routed task.
+  [RAG engineering](../skills/rag-engineering/SKILL.md) is selected for retrieval-backed
+  answers; its [decision guide](../skills/references/rag-engineering.md) supplies focused
+  design/evaluation support. No RAG application or training corpus is shipped.
 - `design/` holds an unconfigured, persistent design template for visual projects.
   Manifest status is `template` here; no product identity or compliant rendered UI is
   claimed. Existing README artwork is preserved, not a brief to invent a new brand.
@@ -61,7 +64,7 @@ source inventory when intentionally adding or removing canonical files.
 | Skill design provenance (reference only) | [Skill sources](SKILL_SOURCES.md) |
 | Design applicability, intent, tokens and reference workflow | [Initialization](INITIALIZE.md#visual-or-non-visual-project), [design definition](../design/DESIGN.md), [manifest](../design/manifest.json) |
 | Visual review evidence within normal review | [Visual worksheet](../design/qa/visual-review.md) |
-| Current work | None. The latest completed Bootstrap update is 2.4.1; see [CHANGELOG.md](../CHANGELOG.md). Local CTO review evidence and the archived work item are retained under the ignored `REVIEW/` directory. |
+| Current work | None. See [CHANGELOG.md](../CHANGELOG.md) for foundation changes. |
 
 No accepted ADR is required for routine maintenance. Create `docs/ADR/` and a numbered
 record when a new consequential choice needs one; do not invent acceptance history.

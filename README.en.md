@@ -6,7 +6,7 @@ A reusable foundation for people and AI coding agents to build software together
 
 Clone or copy this repository when starting a new project, then replace the project context with your own goals, constraints and commands.
 
-Project Bootstrap gives people and AI coding agents shared working rules, 18 general-purpose skills, 13 task-selected technical skills, one task-selected visual-quality skill, four focused reference guides and reusable work and review templates. Technical guidance is loaded only for applicable projects and tasks.
+Project Bootstrap gives people and AI coding agents shared working rules, 18 general-purpose skills, 14 task-selected technical skills, one task-selected visual-quality skill, five focused reference guides and reusable work and review templates. Technical guidance is loaded only for applicable projects and tasks.
 
 It is designed for solo builders and teams. It does not require a specific application framework, AI provider or subscription.
 
@@ -111,11 +111,19 @@ See [PROJECT_BOOTSTRAP.md](PROJECT_BOOTSTRAP.md) for the canonical authority and
 
 A skill is a reusable procedure for one class of work.
 
-Project Bootstrap contains 18 general-purpose skills, 13 optional technical skills and one optional visual skill:
+Project Bootstrap contains 18 general-purpose skills, 14 optional technical skills and one optional visual skill:
 
 `grill-with-docs` · `grill-me` · `domain-modeling` · `research` · `prototype` · `to-spec` ·
 `architecture-review` · `to-tickets` · `implement` · `tdd` · `diagnose-bug` · `code-review` ·
 `security-review` · `release-readiness` · `handoff` · `design-brief` · `ui-design` · `visual-review`
+
+Version 2.6.0 adds optional [rag-engineering](skills/rag-engineering/SKILL.md) for designing,
+changing and assessing RAG systems. It guides retrieval choices, source-span and access
+preservation, implementation work packages, and separate retrieval/answer/citation
+evaluation on project data. A [focused decision guide](skills/references/rag-engineering.md)
+includes a technical example. The deliverable is reusable guidance; the consuming project
+builds the RAG application and sets acceptance thresholds. No particular database, model
+or agent framework is required.
 
 Version 2.5.0 adds the optional `anti-ai-slop` skill, which derives UI from the user's
 task and real data instead of generic AI defaults: reference-structure mapping, compared
@@ -130,8 +138,8 @@ introduced.
 
 The optional technical skills cover webhooks, system and API design, databases,
 distributed systems, application security, performance/observability, delivery,
-testing strategy, data engineering, AI systems, caching and concurrency. Four focused
-references cover programming principles, payments, notifications and real-time media.
+testing strategy, data engineering, AI systems, RAG engineering, caching and concurrency. Five focused
+references cover programming principles, payments, notifications, real-time media and RAG decisions.
 They are routed by task and do not require adopting a technology.
 
 Skills do not grant permission to bypass project authority or other rules.

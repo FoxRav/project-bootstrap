@@ -163,7 +163,7 @@ class BootstrapTests(unittest.TestCase):
             "webhooks", "system-design", "api-design", "database-engineering",
             "distributed-systems", "application-security", "performance-observability",
             "delivery-engineering", "testing-strategy", "data-engineering", "ai-systems",
-            "caching", "concurrency", "anti-ai-slop",
+            "caching", "concurrency", "anti-ai-slop", "rag-engineering",
         }
         self.assertEqual(set(b.UNIVERSAL_SKILLS), expected_general)
         self.assertEqual(set(b.OPTIONAL_SKILLS), expected_optional)
@@ -184,6 +184,7 @@ class BootstrapTests(unittest.TestCase):
             "skills/references/payments.md",
             "skills/references/notifications.md",
             "skills/references/realtime-media.md",
+            "skills/references/rag-engineering.md",
         })
         for name in b.REFERENCES:
             path = self.root / name
@@ -260,6 +261,36 @@ class BootstrapTests(unittest.TestCase):
             with self.subTest(link=name):
                 self.assertIn("../anti-ai-slop/SKILL.md",
                               (b.ROOT / name).read_text(encoding="utf-8"))
+
+    def test_rag_recipe_is_optional_with_reachable_specialist_context(self):
+        self.assertIn("rag-engineering", b.OPTIONAL_SKILLS)
+        self.assertNotIn("rag-engineering", b.UNIVERSAL_SKILLS)
+        sources = b.source_snapshot(b.ROOT)
+        router_links = b.LINK.findall(sources["skills/README.md"].decode("utf-8"))
+        self.assertIn("rag-engineering/SKILL.md", router_links)
+        skill_links = b.LINK.findall(sources["skills/rag-engineering/SKILL.md"].decode("utf-8"))
+        for target in ("../ai-systems/SKILL.md", "../data-engineering/SKILL.md",
+                       "../database-engineering/SKILL.md", "../references/rag-engineering.md",
+                       "../../templates/WORK_ITEM_TEMPLATE.md", "../README.md#shared-contract"):
+            with self.subTest(target=target):
+                self.assertIn(target, skill_links)
+        guide_links = b.LINK.findall(sources["skills/references/rag-engineering.md"].decode("utf-8"))
+        self.assertIn("../rag-engineering/SKILL.md", guide_links)
+        self.assertIn("../../docs/SKILL_SOURCES.md#rag-engineering", guide_links)
+        b.check_links(b.ROOT, sources)
+
+    def test_rag_missing_reference_or_example_anchor_fails_validation(self):
+        self.seed()
+        path = self.root / "skills/rag-engineering/SKILL.md"
+        original = path.read_bytes()
+        for target in (b"../references/rag-missing.md",
+                       b"../references/rag-engineering.md#missing-example"):
+            with self.subTest(target=target):
+                path.write_bytes(original.replace(b"../references/rag-engineering.md)",
+                                                  target + b")"))
+                with self.assertRaisesRegex(ValueError, "Missing (source link|heading)"):
+                    b.validate(self.root)
+        path.write_bytes(original)
 
     def test_cross_skill_routing_links_remain_present(self):
         routes = {

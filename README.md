@@ -8,7 +8,7 @@ Project Bootstrap on uudelleenkäytettävä projektipohja ihmisen ja AI-koodausa
 
 Kun aloitat uuden projektin, kloonaat tämän repon tai kopioit sen lähdetiedostot ja täytät projektin omat tiedot.
 
-Pohja sopii sekä ensimmäistä sovellustaan rakentavalle että kokeneelle tiimille. Se antaa yhteiset työskentelysäännöt, 18 yleiskäyttöistä skilliä, 13 tehtävän mukaan ladattavaa teknistä skilliä, yhden visuaalisen laatuskillin, neljä kohdennettua viiteohjetta sekä uudelleenkäytettävät työ- ja arviointipohjat. Teknisiä ohjeita käytetään vain niitä koskevissa projekteissa ja tehtävissä. Pohja ei sido sovelluskehystä tai AI-palvelua.
+Pohja sopii sekä ensimmäistä sovellustaan rakentavalle että kokeneelle tiimille. Se antaa yhteiset työskentelysäännöt, 18 yleiskäyttöistä skilliä, 14 tehtävän mukaan ladattavaa teknistä skilliä, yhden visuaalisen laatuskillin, viisi kohdennettua viiteohjetta sekä uudelleenkäytettävät työ- ja arviointipohjat. Teknisiä ohjeita käytetään vain niitä koskevissa projekteissa ja tehtävissä. Pohja ei sido sovelluskehystä tai AI-palvelua.
 
 Versio: [BOOTSTRAP_VERSION](BOOTSTRAP_VERSION)
 
@@ -111,11 +111,19 @@ Tarkat rajat löytyvät [toimintaperiaatteista](PROJECT_BOOTSTRAP.md).
 
 Skill on uudelleenkäytettävä toimintaresepti tietynlaiseen tehtävään.
 
-Project Bootstrap sisältää 18 yleiskäyttöistä skilliä, 13 valinnaista teknistä skilliä ja yhden valinnaisen visuaalisen skillin:
+Project Bootstrap sisältää 18 yleiskäyttöistä skilliä, 14 valinnaista teknistä skilliä ja yhden valinnaisen visuaalisen skillin:
 
 `grill-with-docs` · `grill-me` · `domain-modeling` · `research` · `prototype` · `to-spec` ·
 `architecture-review` · `to-tickets` · `implement` · `tdd` · `diagnose-bug` · `code-review` ·
 `security-review` · `release-readiness` · `handoff` · `design-brief` · `ui-design` · `visual-review`
+
+Versio 2.6.0 lisää valinnaisen [rag-engineering](skills/rag-engineering/SKILL.md)-skillin
+RAG-järjestelmien suunnitteluun, muuttamiseen ja arviointiin. Se ohjaa hakutavan valintaa,
+lähdekohtien ja käyttöoikeuksien säilyttämistä, työn jakamista toteutuspaketeiksi sekä
+hakutuloksen, vastauksen ja viitteen arviointia projektin omalla aineistolla.
+[Erillinen päätöstuki](skills/references/rag-engineering.md) sisältää teknisen esimerkin.
+Toimitus on uudelleenkäytettävä ohje; RAG-sovellus ja sen hyväksymisrajat kuuluvat
+sitä käyttävään projektiin. Skill ei edellytä tiettyä tietokantaa, mallia tai agenttikehystä.
 
 Versio 2.5.0 lisää valinnaisen `anti-ai-slop`-skillin, jolla käyttöliittymä johdetaan
 käyttäjän tehtävästä ja todellisesta datasta geneeristen AI-oletusten sijaan: referenssin
@@ -132,8 +140,8 @@ riippuvuuksia tai pakollisia työnkulkuja ei lisätä.
 Valinnaisiin teknisiin skilleihin kuuluvat webhooks, system-design, api-design,
 database-engineering, distributed-systems, application-security,
 performance-observability, delivery-engineering, testing-strategy, data-engineering,
-ai-systems, caching ja concurrency. Neljä kohdennettua viiteohjetta käsittelevät
-ohjelmointiperiaatteita, maksuja, ilmoituksia ja reaaliaikaista mediaa. Ne ovat
+ai-systems, rag-engineering, caching ja concurrency. Viisi kohdennettua viiteohjetta käsittelevät
+ohjelmointiperiaatteita, maksuja, ilmoituksia, reaaliaikaista mediaa ja RAG-päätöksiä. Ne ovat
 reititettyjä tehtäväkohtaisesti, eivätkä edellytä teknologian käyttöönottoa.
 
 Skillit eivät anna lupaa ohittaa projektin päätösvaltaa tai muita sääntöjä.

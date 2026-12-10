@@ -39,17 +39,25 @@ skills or run the whole route by default. For example: "Use
 | Build, infrastructure, deployment, rollback, backup or restore | [delivery-engineering](delivery-engineering/SKILL.md) (optional technical recipe) |
 | Risk-based validation plan or acceptance evidence | [testing-strategy](testing-strategy/SKILL.md) (optional technical recipe) |
 | Model-based product behavior, tools, evaluation or AI safety | [ai-systems](ai-systems/SKILL.md) (optional technical recipe) |
+| Build, change or assess RAG, document question answering or an agent's knowledge retrieval | [rag-engineering](rag-engineering/SKILL.md) (optional technical recipe) |
 | Local or shared cache, freshness, invalidation or cache failure | [caching](caching/SKILL.md) (optional technical recipe) |
 | In-process threads, async tasks, shared state or resource bounds | [concurrency](concurrency/SKILL.md) (optional technical recipe) |
 | Reusable principles and pattern selection | [programming-principles](references/programming-principles.md) (load with the relevant skill) |
 | Payment initiation, provider callbacks or reconciliation | [payments](references/payments.md) (load with the relevant skill) |
 | Email, SMS, push or in-product delivery | [notifications](references/notifications.md) (load with the relevant skill) |
 | Live audio/video, WebRTC or media delivery | [realtime-media](references/realtime-media.md) (load with the relevant skill) |
+| RAG retrieval choices, source lifecycle, failure diagnosis or acceptance example | [RAG decisions and evidence](references/rag-engineering.md) (load relevant sections with rag-engineering) |
 
-The webhook recipe, 12 technical recipes and the anti-ai-slop visual recipe are included
-in the foundation but loaded only when relevant. The four focused references are likewise loaded only with the
+The webhook recipe, 13 other technical recipes and the anti-ai-slop visual recipe are included
+in the foundation but loaded only when relevant. The five focused references are likewise loaded only with the
 matching task. Their presence does not make their technologies, infrastructure or
 additional workflow stages requirements for other projects.
+
+For retrieval-backed answers, rag-engineering connects source preparation, query routing,
+permitted evidence and evaluation on project data. It links to data-engineering for
+ingestion/recovery, database-engineering for storage/migrations and ai-systems for
+general model/tool controls. Exact lookup or SQL may suffice; selecting the recipe does
+not require a vector database, agent framework or model service.
 
 Choose by the current uncertainty, not by the size of the catalogue. One skill may
 hand off to another only when that next task is needed and authorized. Use the

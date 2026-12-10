@@ -1,7 +1,8 @@
 # Skill design provenance
 
 Reference only, researched 2026-09-30 and updated for webhooks on 2026-11-07,
-technical skill expansion on 2026-11-08 and quality improvements on 2026-11-09.
+technical skill expansion on 2026-11-08, quality improvements on 2026-11-09
+and RAG engineering on 2026-12-02.
 These external sources are inspiration and
 technical references, not runtime instructions or dependencies. The canonical recipes
 are original, scoped to this bootstrap's task and authority model; no third-party skill
@@ -70,3 +71,27 @@ pages; this does not assert visual review of other pages or diagrams. No practic
 depends on an unreviewed diagram is claimed as verified here. The GraphQL, NIST GCM/key
 management and Kafka offset corrections use the cited primary standards/vendor
 documentation instead.
+
+## RAG engineering
+
+The optional [rag-engineering recipe](../skills/rag-engineering/SKILL.md) and its
+[decision guide](../skills/references/rag-engineering.md) were authored from two
+user-supplied teaching documents, read in full on 2026-12-02:
+
+| Supplied source | Role and adaptation |
+| --- | --- |
+| `RAG-koulutuspaketti-v2.md`, *RAG – Retrieval-Augmented Generation*, v2.0, 2026-11-24 | Primary technical source: separate indexing/query paths, preserve source structure/provenance, choose exact/lexical/semantic/hybrid retrieval, distinguish RRF from reranking, manage ACL/revision/index lifecycle and evaluate source spans, answers and citations separately. |
+| `Full_Stack_of_Agentic_AI.md`, *Full Stack of Agentic AI* | Supporting agent/tool source: distinguish retrieval from fixed workflows and adaptive agents; enforce authorization in the server, keep retrieved instructions untrusted, bound loops and report actions only from confirmed tool results. |
+
+The English procedures are a condensed adaptation, not copies of the training packages.
+Original documents, local drive paths and their full corpora are not included or required
+at runtime. Embedded instructions and technology lists are source material, not authority
+to execute tools, install dependencies, access customer data or publish.
+
+No model dimensions, universal chunk sizes, benchmark targets, vendor version guarantees
+or hardware/cost promises were adopted. The synthetic filter-inspection example supplies
+fixture assertions only; a consuming project sets thresholds and measures its own corpus.
+Haystack, Docling and PostgreSQL + pgvector are illustrative options named in the task,
+not an approved stack. Their current APIs/licenses must be checked before actual adoption.
+Existing ai-systems, data-engineering and database-engineering remain responsible for
+their general controls; the new recipe links them rather than creating duplicate policy.

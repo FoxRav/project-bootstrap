@@ -3,6 +3,21 @@
 This records canonical foundation releases, not the copied application's releases.
 Version semantics and adoption policy: [PROJECT_BOOTSTRAP.md §7](PROJECT_BOOTSTRAP.md#7-living-knowledge-git-and-versions).
 
+## 2.6.0 — 2026-12-02
+
+Added the optional `rag-engineering` technical recipe and selectively loaded decision
+guide for source preparation, query routing, authorized evidence, project work packages
+and corpus-specific evaluation. Included a synthetic technical question-to-span example,
+missing-table-row diagnosis and cross-tenant access checks. Integrated skill routing,
+closed inventory, link regressions, source provenance and Finnish/English documentation.
+Original teaching documents remain outside the repository; no RAG application is shipped.
+
+Compatible minor capability addition: 18 general, 14 optional technical and one optional
+visual recipe, with five focused references. No dependency, mandatory RAG workflow or
+change to authority, quality, approval or Git policy. Load the recipe only for relevant
+retrieval work; consuming projects choose technologies and acceptance thresholds using
+their own data and existing approvals.
+
 ## 2.5.0 — 2026-11-30
 
 Added the task-selected `anti-ai-slop` visual recipe. It complements `ui-design` and

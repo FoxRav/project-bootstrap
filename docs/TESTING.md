@@ -1,6 +1,6 @@
 # Validation for the canonical bootstrap
 
-Owner: bootstrap maintainer. Verified: 2026-11-08.
+Owner: bootstrap maintainer. Verified: 2026-12-02.
 This is the project command registry for [the universal quality model](../PROJECT_BOOTSTRAP.md#5-one-quality-and-completion-model).
 Replace it when initializing a product; these checks do not validate application code.
 
@@ -69,10 +69,10 @@ tool as a general-purpose product packager or a substitute for a full secret sca
 
 ## Applicability and review
 
-Skill validation requires all 18 general recipes, all 13 task-selected technical
+Skill validation requires all 18 general recipes, all 14 task-selected technical
 recipes and the task-selected anti-ai-slop visual recipe, with matching metadata/title, nonempty standard headings in order, an ordered
 process, router/entry-point links and references to the shared authority contract.
-Four catalogued reference guides are validated for ordered, nonempty task instructions,
+Five catalogued reference guides are validated for ordered, nonempty task instructions,
 links to the shared authority/approval/quality/Git/packaging policy and the same bounded
 policy-pattern checks. References deliberately do not require skill metadata. These
 structural and pattern checks do not constitute semantic security review.
@@ -112,6 +112,20 @@ repository facts versus unanswered product choices, a blocked schema slice, a fa
 valid test, read-only review of dirty/untracked code and a release awaiting approval.
 Record which recipes were exercised; a tabletop is not application execution or a full
 agent benchmark. Recheck any native discovery adapter in its actual runtime separately.
+
+For [rag-engineering](../skills/rag-engineering/SKILL.md), exercise the
+[technical walkthrough](../skills/references/rag-engineering.md#technical-walkthrough)
+and fresh synthetic cases. Trace the question to the exact permitted table row with
+headers/units, then assess retrieval, answer correctness and citation support separately.
+Also inspect a trace where the document is found but the needed row is missing, and a
+case where only another tenant's source contains the answer. Record the first evidence
+loss and the access-safe outcome; source text never grants tool authority. Include an
+unanswerable or conflicting/multi-source case as appropriate. Record raw inputs, selected
+recipe/context, decisions and limits in existing review evidence. Instruction-level
+walkthroughs validate guidance, not a running RAG application or quality on a real corpus.
+Future RAG projects must execute their own evaluation harness with project data and
+approved thresholds. Catalogue/link tests check optional discovery and reachable context;
+they do not prove these semantic decisions.
 
 For the 2.4 technical recipes, acceptance walkthroughs include: a same-operation HTTP
 retry with the same idempotency key (not arbitrary identical POST requests); a
