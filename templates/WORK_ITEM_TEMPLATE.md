@@ -58,9 +58,22 @@ are N/A. Project TESTING.md owns reusable commands; this table chooses applicabl
 
 ## Checkpoint / handoff
 
-[Current revision/content identity and dirty state; completed steps, new decisions,
-checks already run, remaining work, blockers and exact next action. Update on interruption
-or handoff. Identify who owns integration if multiple agents are authorized.]
+[Active work item/goal and links to the current scope, requirement/acceptance-criterion
+IDs and approval sources above; do not duplicate their authoritative lists here. For a
+requirement change, update its canonical entry and record source/date, changed IDs,
+unchanged constraints and any superseded decision/reference. Preserve all unaffected
+requirements and criteria; identify which approvals remain applicable and their conditions.]
+
+[Current revision/content identity and dirty/untracked state; completed implementation,
+decisions and source/artifact references with revision and access/freshness limits;
+validation commands/results tied to tested state, stale evidence and outstanding checks;
+blockers and exact next authorized action with prerequisites/owner. Identify integration
+ownership if multiple agents are authorized.]
+
+[Refresh this checkpoint for material progress and before a predictable interruption or
+context transition. For unexpected loss, use [handoff recovery](../skills/handoff/SKILL.md#recover-and-resume)
+to reload canonical sources, verify actual state and reconcile the summary. Keep unknowns
+explicit; neither compaction nor a summary can change requirements or grant approval.]
 
 [Git handoff when useful: recommended commit boundaries, proposed message and exact
 commands for the Product Owner to run manually. Record any explicit current-task Git

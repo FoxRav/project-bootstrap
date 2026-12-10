@@ -52,6 +52,44 @@ latency/cost limits, action authority, known failure/abuse scenarios and evaluat
    without logging secrets or unnecessary raw user content. Provide rollback/disable
    behavior and an accountable owner.
 
+### Context engineering for long-running agents
+
+Apply only when the product carries tasks across model calls, compaction or interruptions.
+Repository work recovery uses [handoff](../handoff/SKILL.md#recover-and-resume); product
+runtime design must implement and test the relevant controls below.
+
+- Separate authoritative task state from conversation history, retrieved evidence and
+  generated summaries. Validate structured requirement updates against the authorized
+  request and prior state: changed fields only, unchanged constraints/criteria retained,
+  superseded decisions identified. Check schema, invariants, approval scope and revision
+  conflicts before accepting an update; model prose cannot grant authority.
+- If recovery across process restarts is required, persist task state and artifact
+  references durably with consistent progress/results. In-memory history alone is
+  insufficient. Use existing [data-engineering](../data-engineering/SKILL.md) recovery
+  and [database-engineering](../database-engineering/SKILL.md) storage guidance where
+  applicable; do not choose a service merely to satisfy this recipe.
+- Disclose context progressively: provide the relevant current requirements and compact
+  artifact metadata, then retrieve exact evidence on demand. Retain source identity,
+  version/hash, location, provenance, freshness and access controls; recheck current
+  authorization on retrieval/reuse. A summary is neither an exact original nor permission
+  to load it. Unavailable evidence stays unknown, not reconstructed.
+- Budget each request for instructions/state, selected history/evidence, expected tool
+  results and model output. Measure against the chosen runtime's actual limits. Compact
+  lossily with awareness of omitted details: preserve canonical requirements, decisions,
+  unresolved work and evidence pointers outside disposable summaries. Check omissions
+  against originals; no universal token threshold or automatic cost saving is assumed.
+- Recover after interruption or context loss by reloading authoritative state, checking
+  actual artifacts/results and current permissions, then reconciling the next action.
+  Do not depend on observing a compaction event or replay an uncertain side effect
+  blindly. Keep untrusted retrieved instructions outside the control/authorization path.
+- Deterministically validate critical requirements and allowed outputs/actions where
+  feasible; test retained constraints after a narrow update, omitted-summary constraints,
+  restart recovery, exact artifact retrieval, forged approval and stale evidence using
+  [continuity scenarios](../../docs/TESTING.md#context-continuity). Measure task success,
+  requirement retention, end-to-end latency, token consumption and total inference cost,
+  including summarization, retrieval/model calls and retries. Compare matched workloads;
+  shorter prompts alone do not prove correctness or lower total cost.
+
 ## Decision points
 
 A model score is not a guarantee of behavior. A benchmark is only evidence for its

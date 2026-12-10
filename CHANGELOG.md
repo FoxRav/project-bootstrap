@@ -3,6 +3,22 @@
 This records canonical foundation releases, not the copied application's releases.
 Version semantics and adoption policy: [PROJECT_BOOTSTRAP.md §7](PROJECT_BOOTSTRAP.md#7-living-knowledge-git-and-versions).
 
+## 2.6.1 — 2026-12-10
+
+Clarified context continuity in the existing authority, work and knowledge rules:
+narrow requirement updates preserve unaffected constraints and acceptance criteria;
+summaries cannot grant approval or supersede canonical records. Extended handoff and
+the existing checkpoint for predictable transitions and unexpected context loss,
+original-evidence retrieval and validation tied to the actual content state.
+
+Added conditional context-engineering guidance to ai-systems for structured updates,
+durable recovery, context budgets, artifact boundaries, loss-aware compaction and
+task/retention/latency/token/total-cost evaluation. Added six semantic walkthroughs,
+focused recovery-link regressions and research provenance. No new skill, dependency,
+mandatory memory file, workflow stage, role or permanent Git/approval rule.
+
+Patch clarification on the current 2.6.0 foundation, preserving its RAG capability.
+
 ## 2.6.0 — 2026-12-02
 
 Added the optional `rag-engineering` technical recipe and selectively loaded decision

@@ -36,6 +36,16 @@ Code and tests demonstrate current behavior, not automatic permission to preserv
 bug. A tag alone does not prove what is deployed. Documentation expresses intent,
 not proof that the system behaves that way.
 
+Repository-based project knowledge and the authorized work record remain canonical.
+Conversation history and generated summaries are secondary context, not independent
+requirements or approvals. An explicit Product Owner instruction in conversation still
+has the authority above; persist consequential changes in the relevant canonical record.
+When a requirement changes, update that requirement and preserve all other active
+requirements, constraints, approvals and acceptance criteria unless explicitly superseded.
+Record what changed, its authority and any superseded decision. Retain approvals only
+within their actual scope and conditions; a changed task does not broaden them.
+Compaction or a missing detail in a summary cannot change scope, authority or acceptance.
+
 **Conflict procedure:** inspect the relevant implementation, test, current requirement
 and decision history; reproduce behavior when feasible. Resolve autonomously when the
 authorized intended result is clear and the correction is low risk: fix a stale path
@@ -124,9 +134,14 @@ acceptance criteria, exclusions and checks before editing. Mark unknowns honestl
 Re-plan if inspection changes the scope or risk classification.
 
 Use [WORK_ITEM_TEMPLATE.md](templates/WORK_ITEM_TEMPLATE.md) in a local `docs/WORK/`
-file or issue tracker, with one canonical location. Update the checkpoint when pausing
-or handing off: current revision/dirty state, decisions, checks run, blockers and next
-step. Do not rely on chat memory for durable decisions.
+file or issue tracker, with one canonical location. Persist consequential decisions and
+material task-state changes there as work proceeds. Update its existing
+[checkpoint](templates/WORK_ITEM_TEMPLATE.md#checkpoint--handoff) before a predictable
+pause, handoff or context transition; keep scope/approval sources, content identity,
+progress, evidence, blockers and the next action recoverable without chat memory.
+After interruption or suspected context loss, use [handoff recovery](skills/handoff/SKILL.md#recover-and-resume)
+to reload canonical context and verify actual state before resuming. No observable
+compaction event, separate memory file or additional mandatory workflow stage is assumed.
 
 ## 4. Autonomy and approval boundaries
 
@@ -268,6 +283,15 @@ deployment, operational behavior or security boundaries change. Put owner, statu
 last verification date on project context. Load only the active work item, relevant
 sections/ADRs and affected code/tests. Read history only to resolve a question. Archive
 closed work and superseded intent out of the active index; retain Git history.
+
+Keep exact evidence retrievable from its original source or identified retained artifact:
+record location, revision/hash, provenance and relevant access/freshness limits. Load
+only what the next action needs; a summary can point to evidence but cannot reconstruct
+an exact quotation, test result or approval. When context integrity is uncertain, recover
+the work checkpoint, applicable requirements/instructions and original evidence; compare
+them with current repository state. Mark unavailable facts unknown and pause only the
+dependent action if they cannot be recovered. Results from older implementation states
+remain historical; revalidate affected checks before describing the current state as PASS.
 
 Create an [ADR](templates/ADR_TEMPLATE.md) for a consequential technical choice whose
 reasoning will matter again. Routine edits do not need one. Statuses are Proposed,

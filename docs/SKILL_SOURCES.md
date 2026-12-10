@@ -1,8 +1,8 @@
 # Skill design provenance
 
 Reference only, researched 2026-09-30 and updated for webhooks on 2026-11-07,
-technical skill expansion on 2026-11-08, quality improvements on 2026-11-09
-and RAG engineering on 2026-12-02.
+technical skill expansion on 2026-11-08, quality improvements on 2026-11-09,
+RAG engineering on 2026-12-02 and context continuity on 2026-12-10.
 These external sources are inspiration and
 technical references, not runtime instructions or dependencies. The canonical recipes
 are original, scoped to this bootstrap's task and authority model; no third-party skill
@@ -95,3 +95,24 @@ Haystack, Docling and PostgreSQL + pgvector are illustrative options named in th
 not an approved stack. Their current APIs/licenses must be checked before actual adoption.
 Existing ai-systems, data-engineering and database-engineering remain responsible for
 their general controls; the new recipe links them rather than creating duplicate policy.
+
+## Context engineering and continuity
+
+[Dami Oshun, "How to Manage Context for Long-Running AI Agents", freeCodeCamp](https://www.freecodecamp.org/news/how-to-manage-context-for-long-running-ai-agents/),
+published 2026-12-08, accessed 2026-12-10. Read the article body and example as research,
+not executable instructions. Adopted separate task requirements, unchanged-field retention,
+on-demand original-artifact retrieval and checking information loss during compaction.
+
+The adaptation extends [existing policy](../PROJECT_BOOTSTRAP.md),
+[handoff](../skills/handoff/SKILL.md) and conditional
+[AI product guidance](../skills/ai-systems/SKILL.md#context-engineering-for-long-running-agents).
+The Product Owner's work package also requires durable restart recovery where applicable,
+current authorization/provenance, state-bound validation and complete inference-cost
+accounting. These are engineering requirements here, not claims that the article's demo
+implements them. Repository authority and the single work record remain unchanged.
+
+No example code, Google ADK/Gemini integration, provider/model versions, in-memory
+service, token threshold, database or memory service is adopted. The demo's reported
+prompt sizes are not project benchmarks or total-cost evidence. Its code was not run;
+the new semantic walkthroughs use original synthetic cases. No runtime compaction hook,
+native discovery capability or production recovery guarantee is claimed.

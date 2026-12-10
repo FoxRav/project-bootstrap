@@ -27,7 +27,7 @@ skills or run the whole route by default. For example: "Use
 | Actual implementation needs independent requirements-conformance and technical-quality review | [code-review](code-review/SKILL.md) |
 | Sensitive assets or trust/capability boundaries need independent threat/finding validation | [security-review](security-review/SKILL.md) |
 | Specific candidate needs a release recommendation | [release-readiness](release-readiness/SKILL.md) |
-| Work must resume in a fresh context | [handoff](handoff/SKILL.md) |
+| Work pauses, transfers or resumes after compaction, interruption or context loss | [handoff](handoff/SKILL.md) |
 | Project sends or receives webhooks, or needs asynchronous completion events | [webhooks](webhooks/SKILL.md) (optional; only for webhook projects) |
 | System boundary, component choice, failure modes or quality trade-offs | [system-design](system-design/SKILL.md) (optional technical recipe) |
 | HTTP, GraphQL, RPC or event contract and compatibility | [api-design](api-design/SKILL.md) (optional technical recipe) |

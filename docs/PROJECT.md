@@ -1,7 +1,7 @@
 # Project context — canonical bootstrap
 
 Status: current for bootstrap maintenance; replace when starting a product.
-Owner: Product Owner (see [runtime mapping](RUNTIME.md)). Verified: 2026-12-02.
+Owner: Product Owner (see [runtime mapping](RUNTIME.md)). Verified: 2026-12-10.
 Adopted foundation: [BOOTSTRAP_VERSION](../BOOTSTRAP_VERSION). Local deviations: none.
 
 ## Product intent
@@ -58,6 +58,7 @@ source inventory when intentionally adding or removing canonical files.
 | --- | --- |
 | Product, architecture, terminology, hazards | This file |
 | Universal rules and decision process | [Operating policy](../PROJECT_BOOTSTRAP.md) |
+| Context continuity and resuming work | [Authority](../PROJECT_BOOTSTRAP.md#1-authority-and-evidence), [handoff recovery](../skills/handoff/SKILL.md#recover-and-resume), existing work item's [checkpoint](../templates/WORK_ITEM_TEMPLATE.md#checkpoint--handoff) |
 | Commands and applicability | [Testing](TESTING.md) |
 | People/tools/runtime discovery | [Runtime adapter](RUNTIME.md) |
 | Engineering recipes / extension convention | [Skill router](../skills/README.md) |

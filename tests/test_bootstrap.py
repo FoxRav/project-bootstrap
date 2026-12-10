@@ -292,6 +292,40 @@ class BootstrapTests(unittest.TestCase):
                     b.validate(self.root)
         path.write_bytes(original)
 
+    def test_context_recovery_routes_reach_existing_canonical_records(self):
+        sources = b.source_snapshot(b.ROOT)
+        routes = {
+            "PROJECT_BOOTSTRAP.md": ("skills/handoff/SKILL.md#recover-and-resume",
+                                     "templates/WORK_ITEM_TEMPLATE.md#checkpoint--handoff"),
+            "templates/WORK_ITEM_TEMPLATE.md": ("../skills/handoff/SKILL.md#recover-and-resume",),
+            "skills/handoff/SKILL.md": ("../../templates/WORK_ITEM_TEMPLATE.md#checkpoint--handoff",
+                                        "../../PROJECT_BOOTSTRAP.md#1-authority-and-evidence"),
+            "skills/ai-systems/SKILL.md": ("../../docs/TESTING.md#context-continuity",),
+        }
+        for source, targets in routes.items():
+            links = b.LINK.findall(sources[source].decode("utf-8"))
+            for target in targets:
+                with self.subTest(source=source, target=target):
+                    self.assertIn(target, links)
+        b.check_links(b.ROOT, sources)
+
+    def test_missing_recovery_or_checkpoint_anchor_fails_validation(self):
+        self.seed()
+        for name, heading in (
+            ("skills/handoff/SKILL.md", b"### Recover and resume\n"),
+            ("templates/WORK_ITEM_TEMPLATE.md", b"## Checkpoint / handoff\n"),
+        ):
+            with self.subTest(source=name):
+                path = self.root / name
+                original = path.read_bytes()
+                self.assertEqual(original.count(heading), 1)
+                try:
+                    path.write_bytes(original.replace(heading, b"### Retired section\n"))
+                    with self.assertRaisesRegex(ValueError, "Missing heading"):
+                        b.validate(self.root)
+                finally:
+                    path.write_bytes(original)
+
     def test_cross_skill_routing_links_remain_present(self):
         routes = {
             "skills/architecture-review/SKILL.md": (

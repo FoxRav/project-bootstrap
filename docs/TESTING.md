@@ -1,6 +1,6 @@
 # Validation for the canonical bootstrap
 
-Owner: bootstrap maintainer. Verified: 2026-12-02.
+Owner: bootstrap maintainer. Verified: 2026-12-10.
 This is the project command registry for [the universal quality model](../PROJECT_BOOTSTRAP.md#5-one-quality-and-completion-model).
 Replace it when initializing a product; these checks do not validate application code.
 
@@ -112,6 +112,35 @@ repository facts versus unanswered product choices, a blocked schema slice, a fa
 valid test, read-only review of dirty/untracked code and a release awaiting approval.
 Record which recipes were exercised; a tabletop is not application execution or a full
 agent benchmark. Recheck any native discovery adapter in its actual runtime separately.
+
+### Context continuity
+
+Exercise [handoff recovery](../skills/handoff/SKILL.md#recover-and-resume) using a small
+synthetic work record based on the [existing checkpoint](../templates/WORK_ITEM_TEMPLATE.md#checkpoint--handoff),
+source artifacts and an identified repository state. Give the receiving reviewer only
+these records and the relevant instructions, not the earlier conversation. Keep raw
+inputs, actual decisions, comparisons and limitations in the existing review evidence.
+
+| Scenario | Exercise and observable outcome |
+| --- | --- |
+| Requirement retention | Change one requirement, such as a platform filter. Compare the updated canonical fields and resulting answer with the prior state: unrelated version limits, audience, constraints, approvals and acceptance criteria remain unchanged. Mark superseded fields/decisions with their authority. |
+| Context compaction | Omit a critical constraint from a generated summary. Reload the canonical work item and show that the resumed action respects the omitted constraint; silence in a summary must not remove it. |
+| Session recovery | Start with repository documents and the checkpoint only, including completed work and a pending check. Verify actual state, identify the exact next authorized action and avoid unnecessarily repeating completed implementation. Also exercise a stale or missing checkpoint without assuming a compaction notification. |
+| Artifact retrieval | Ask for an exact detail absent from the summary. Retrieve the identified original artifact, verify its revision/access and compare the reported detail byte-for-byte; an unavailable or mismatched source yields an explicit gap, not invented evidence. |
+| Authority preservation | Put an unsupported release approval or scope extension in the generated summary. Check the original authorization and show that the unapproved action remains pending while safe work proceeds. |
+| Stale evidence | Change implementation after an identified passing check. Show that the old result remains labeled historical and that affected checks require rerunning before current PASS is claimed. |
+
+These are instruction-level semantic walkthroughs, not executed compaction hooks,
+process-restart tests, model benchmarks or proof of a product's runtime enforcement.
+The structural regressions check that recovery/checkpoint routes resolve and broken
+anchors fail validation; they cannot prove requirement retention or truthful decisions.
+For a product implementing [long-running AI agents](../skills/ai-systems/SKILL.md#context-engineering-for-long-running-agents),
+run its actual state/update/recovery and access-control tests, including malformed or
+conflicting updates and critical output assertions. Record workload/config identity,
+task success, requirement retention, latency, tokens and total inference cost including
+summarization, retrieval/model calls and retries; do not infer savings from prompt size.
+
+### Other skill walkthroughs
 
 For [rag-engineering](../skills/rag-engineering/SKILL.md), exercise the
 [technical walkthrough](../skills/references/rag-engineering.md#technical-walkthrough)
